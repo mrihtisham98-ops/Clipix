@@ -1,183 +1,262 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Web App Studio Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Premium</title>
 <style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#0a1020;--muted:#aebbd4;--accent:#a78bfa}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-main{max-width:1000px;margin:auto;padding:20px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:700;color:#d4c5ff;font-size:18px}
-button{font:inherit;cursor:pointer;color:inherit}
-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.close{width:42px;height:42px;border:1px solid #46506a;border-radius:50%;background:#202940;font-size:25px}
-.hero{text-align:center;padding:26px 0 20px}
-.eyebrow{display:inline-block;color:#c9b8ff;font-size:12px;font-weight:700;letter-spacing:2px}
-h1{font-size:clamp(30px,7vw,48px);margin:12px 0}
-p{color:var(--muted);line-height:1.6}
-.card{border:1px solid #3c4965;border-radius:22px;padding:22px;background:#172138}
-.remove-card{max-width:540px;margin:auto;background:linear-gradient(145deg,#30235c,#151d32 70%);border:1px solid #9c83f5}
-.shield{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#49357d;color:#e4d9ff}
-h2{margin:16px 0 8px}
-.benefits{padding:0;list-style:none;line-height:1.7;color:#dce3f5}
-.benefits li{margin:8px 0}
-.benefits li::before{content:"✓";color:#b7a0ff;font-weight:bold;margin-right:10px}
-.durations{display:grid;gap:10px;margin:16px 0}
-.duration{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#151d32;border:1px solid #495575;border-radius:14px;padding:14px}
-.duration.selected{border:2px solid #b49aff;background:#302650;padding:13px}
-.primary{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(110deg,#8056ed,#476fea);font-weight:bold;color:white}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
-.plan{display:flex;flex-direction:column;gap:10px}
-.plan .primary{margin-top:auto}
-.featured{border:2px solid #a78bfa;background:linear-gradient(145deg,#34255d,#18233c)}
-.tag{align-self:flex-start;border-radius:20px;background:#42336d;padding:6px 12px;font-size:12px;color:#e7dfff}
-.price{font-size:42px;font-weight:bold}
-.price small{font-size:14px;color:var(--muted)}
-.note{text-align:center;font-size:13px;margin:20px 0}
-#review{max-width:540px;margin:16px auto}
-.back{background:transparent;border:1px solid #59647e;border-radius:12px;padding:12px;width:100%}
-[hidden]{display:none!important}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0b0b14;--card:#171726;--card2:#1f1f33;--text:#fff;--muted:#a7a7bd;
+  --gold:#ffc107;--pink:#ff4081;--green:#00c853;--blue:#2979ff;--border:rgba(255,255,255,.1)
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+body{background:radial-gradient(circle at top,#2a1454 0,#0b0b14 55%)}
+.screen{display:none;min-height:100vh;min-height:100dvh;padding:20px 18px 34px;max-width:560px;margin:0 auto}
+.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.badge{background:rgba(255,193,7,.15);color:var(--gold);border:1px solid rgba(255,193,7,.4);padding:7px 12px;border-radius:50px;font-size:13px;font-weight:bold}
+.close{width:42px;height:42px;border:none;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.hero{text-align:center;margin:8px 0 24px}
+.icon{font-size:64px;margin-bottom:10px}
+h1{font-size:34px;line-height:1.15;margin-bottom:10px}
+h1 span{background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.6;font-size:16px}
+.features{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:8px 18px;margin-bottom:20px}
+.feature{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid var(--border)}
+.feature:last-child{border-bottom:none}
+.feature .fi{font-size:26px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;background:var(--card2);border-radius:14px;flex-shrink:0}
+.feature b{display:block;margin-bottom:3px}
+.feature small{color:var(--muted);line-height:1.4}
+.plans{display:grid;gap:14px;margin-bottom:18px}
+.plan{position:relative;background:var(--card);border:2px solid var(--border);border-radius:22px;padding:20px;cursor:pointer;transition:.2s}
+.plan.selected{border-color:var(--gold);background:linear-gradient(180deg,rgba(255,193,7,.14),var(--card))}
+.plan .tag{position:absolute;top:-11px;right:16px;background:var(--pink);color:#fff;font-size:12px;font-weight:bold;padding:5px 10px;border-radius:50px}
+.plan-row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.plan h3{font-size:20px;margin-bottom:5px}
+.plan p{color:var(--muted);font-size:14px;line-height:1.45}
+.price{text-align:right;flex-shrink:0}
+.price b{font-size:25px;color:var(--gold)}
+.price small{display:block;color:var(--muted);margin-top:3px}
+.radio{width:24px;height:24px;border:2px solid var(--muted);border-radius:50%;flex-shrink:0;position:relative}
+.plan.selected .radio{border-color:var(--gold)}
+.plan.selected .radio:after{content:"";position:absolute;inset:4px;background:var(--gold);border-radius:50%}
+.cta{width:100%;border:none;border-radius:18px;padding:18px;background:linear-gradient(90deg,#ff9100,var(--pink));color:#fff;font-size:19px;font-weight:bold;cursor:pointer;box-shadow:0 10px 28px rgba(255,64,129,.35)}
+.cta:active{transform:scale(.98)}
+.secondary{width:100%;border:1px solid var(--border);border-radius:18px;padding:16px;background:transparent;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+.note{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin-top:16px}
+.links{text-align:center;margin-top:18px}
+.links a{color:var(--muted);font-size:14px;margin:0 10px}
+.compare{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:20px;font-size:15px}
+.compare th,.compare td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.compare th{background:var(--card2)}
+.compare td:last-child,.compare th:last-child{text-align:center;color:var(--gold);font-weight:bold}
+.compare td:nth-child(2),.compare th:nth-child(2){text-align:center;color:var(--muted)}
+@media(min-width:700px){.screen{padding-top:34px}h1{font-size:42px}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <span class="brand">Web App Studio</span>
-  <button class="close" id="close" aria-label="Close">×</button>
-</header>
 
-<section id="removePage" hidden>
-  <div class="hero">
-    <span class="eyebrow">AD-FREE EXPERIENCE</span>
-    <h1>Remove Ads</h1>
-    <p>Enjoy the editor without ads.</p>
+<!-- REMOVE ADS SCREEN: open with #remove -->
+<section id="screen-remove" class="screen">
+  <div class="topbar">
+    <span class="badge">⭐ PREMIUM</span>
+    <button class="close" onclick="closeScreen()" aria-label="Close">✕</button>
   </div>
-  <article class="card remove-card">
-    <div class="shield">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/>
-        <path d="m8 12 3 3 5-6"/>
-      </svg>
-    </div>
-    <h2>Ad-Free Access</h2>
-    <ul class="benefits">
-      <li>No ads in Web App Studio</li>
-      <li>Choose your access duration</li>
-      <li>Activation after payment verification</li>
-    </ul>
-    <strong>Select duration</strong>
-    <div id="durations" class="durations"></div>
-    <button class="primary" id="removeAction">Remove Ads</button>
-  </article>
-</section>
 
-<section id="pricingPage" hidden>
   <div class="hero">
-    <span class="eyebrow">PREMIUM PLANS</span>
-    <h1>Pricing &amp; Upgrade</h1>
-    <p>Compare plans and choose the right duration.</p>
+    <div class="icon">🚫📢</div>
+    <h1>Remove Ads<br><span>Enjoy Without Ads</span></h1>
+    <p class="sub">No banner ads, no interstitial ads and no interruptions. Just a clean and fast experience.</p>
   </div>
-  <div id="plans" class="plans"></div>
+
+  <div class="features">
+    <div class="feature"><div class="fi">✅</div><div><b>All Ads Removed</b><small>Banner, interstitial and app-open ads will be hidden.</small></div></div>
+    <div class="feature"><div class="fi">⚡</div><div><b>Faster Experience</b><small>Pages load cleaner without ad interruptions.</small></div></div>
+    <div class="feature"><div class="fi">🎁</div><div><b>Premium Benefits</b><small>Unlock extra premium features included with your plan.</small></div></div>
+  </div>
+
+  <div class="plans" id="removePlans"></div>
+
+  <button class="cta" onclick="buySelected()">Remove Ads Now</button>
+  <button class="secondary" onclick="goTo('pricing')">See Pricing &amp; Upgrade</button>
+  <p class="note">Payment is handled by the parent app / Google Play.<br>You can restore your purchase anytime.</p>
+  <div class="links"><a href="#" onclick="restorePurchase(event)">Restore Purchase</a><a href="#" onclick="openLink(event,'terms')">Terms</a><a href="#" onclick="openLink(event,'privacy')">Privacy</a></div>
 </section>
 
-<section id="review" class="card" hidden>
-  <span class="eyebrow">SELECTED PLAN</span>
-  <h2 id="reviewTitle"></h2>
-  <p id="reviewPrice"></p>
-  <p>Payment is not connected yet. Premium access requires verification.</p>
-  <button class="back" id="back">Back to plans</button>
-</section>
+<!-- PRICING & UPGRADE SCREEN: open with #pricing -->
+<section id="screen-pricing" class="screen">
+  <div class="topbar">
+    <span class="badge">👑 UPGRADE</span>
+    <button class="close" onclick="closeScreen()" aria-label="Close">✕</button>
+  </div>
 
-<p class="note">All prices are in USD.</p>
-</main>
+  <div class="hero">
+    <div class="icon">👑</div>
+    <h1>Pricing &amp; <span>Upgrade</span></h1>
+    <p class="sub">Choose the plan that fits you best. Upgrade anytime and enjoy all premium features.</p>
+  </div>
+
+  <table class="compare">
+    <tr><th>Feature</th><th>Free</th><th>Premium</th></tr>
+    <tr><td>Ads</td><td>Yes</td><td>No Ads</td></tr>
+    <tr><td>Premium Features</td><td>—</td><td>✓</td></tr>
+    <tr><td>Priority Support</td><td>—</td><td>✓</td></tr>
+    <tr><td>New Features First</td><td>—</td><td>✓</td></tr>
+  </table>
+
+  <div class="plans" id="pricingPlans"></div>
+
+  <button class="cta" onclick="buySelected()">Upgrade Now</button>
+  <button class="secondary" onclick="goTo('remove')">Remove Ads Only</button>
+  <p class="note">Subscriptions renew automatically unless cancelled.<br>Manage or cancel anytime from Google Play.</p>
+  <div class="links"><a href="#" onclick="restorePurchase(event)">Restore Purchase</a><a href="#" onclick="openLink(event,'terms')">Terms</a><a href="#" onclick="openLink(event,'privacy')">Privacy</a></div>
+</section>
 
 <script>
-// GitHub par price aur duration yahan se change karein.
+/* ============================================================
+   EDIT PRICES HERE ONLY
+   Change name, price, period, productId and description here.
+   Both screens update automatically.
+============================================================ */
 const PLANS = [
-  {id:"1month",name:"Starter",months:1,price:3},
-  {id:"2months",name:"Standard",months:2,price:6},
-  {id:"3months",name:"Extended",months:3,price:10}
+  {
+    id: "monthly",
+    productId: "premium_monthly",
+    name: "Monthly",
+    price: "Rs 299",
+    period: "/ month",
+    description: "Best for trying Premium",
+    tag: "",
+    screens: ["remove", "pricing"]
+  },
+  {
+    id: "yearly",
+    productId: "premium_yearly",
+    name: "Yearly",
+    price: "Rs 1,499",
+    period: "/ year",
+    description: "Save more with yearly plan",
+    tag: "BEST VALUE",
+    screens: ["remove", "pricing"]
+  },
+  {
+    id: "lifetime",
+    productId: "remove_ads_lifetime",
+    name: "Lifetime",
+    price: "Rs 2,999",
+    period: "one time",
+    description: "Pay once, enjoy forever",
+    tag: "POPULAR",
+    screens: ["remove", "pricing"]
+  }
 ];
 
-const $ = id => document.getElementById(id);
-let selected = 0;
-let page = "remove";
+let selectedPlanId = PLANS[1] ? PLANS[1].id : PLANS[0].id;
 
-function duration(plan){
-  return plan.months + (plan.months === 1 ? " Month" : " Months");
+function renderPlans() {
+  renderInto("removePlans", "remove");
+  renderInto("pricingPlans", "pricing");
 }
 
-function renderDurations(){
-  $("durations").replaceChildren();
-  PLANS.forEach((plan,i)=>{
-    const b = document.createElement("button");
-    b.className = "duration" + (i===selected ? " selected" : "");
-    b.setAttribute("aria-pressed",String(i===selected));
-    const label = document.createElement("span");
-    label.textContent = duration(plan);
-    const price = document.createElement("strong");
-    price.textContent = "$" + plan.price;
-    b.append(label,price);
-    b.onclick=()=>{selected=i;renderDurations();};
-    $("durations").append(b);
+function renderInto(elementId, screen) {
+  const box = document.getElementById(elementId);
+  box.innerHTML = PLANS
+    .filter(plan => plan.screens.includes(screen))
+    .map(plan => `
+      <div class="plan ${plan.id === selectedPlanId ? "selected" : ""}" onclick="selectPlan('${plan.id}')">
+        ${plan.tag ? `<span class="tag">${plan.tag}</span>` : ""}
+        <div class="plan-row">
+          <div class="radio"></div>
+          <div style="flex:1">
+            <h3>${plan.name}</h3>
+            <p>${plan.description}</p>
+          </div>
+          <div class="price">
+            <b>${plan.price}</b>
+            <small>${plan.period}</small>
+          </div>
+        </div>
+      </div>
+    `).join("");
+}
+
+function selectPlan(id) {
+  selectedPlanId = id;
+  renderPlans();
+}
+
+function getSelectedPlan() {
+  return PLANS.find(plan => plan.id === selectedPlanId) || PLANS[0];
+}
+
+function sendToParent(action, data) {
+  const message = Object.assign({ action: action, source: "premium-page" }, data || {});
+
+  // Parent web page / iframe
+  try { window.parent.postMessage(message, "*"); } catch (e) {}
+
+  // Android WebView bridges (use whichever your app provides)
+  try { if (window.Android && Android.postMessage) Android.postMessage(JSON.stringify(message)); } catch (e) {}
+  try { if (window.AndroidApp && AndroidApp.postMessage) AndroidApp.postMessage(JSON.stringify(message)); } catch (e) {}
+  try { if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify(message)); } catch (e) {}
+
+  // Direct Android methods
+  try {
+    if (action === "close" && window.Android && Android.close) Android.close();
+    if (action === "buy" && window.Android && Android.buy) Android.buy(message.productId);
+    if (action === "restore" && window.Android && Android.restorePurchase) Android.restorePurchase();
+  } catch (e) {}
+
+  console.log("[Premium]", message);
+  return message;
+}
+
+function closeScreen() {
+  sendToParent("close", { screen: currentScreen() });
+}
+
+function buySelected() {
+  const plan = getSelectedPlan();
+  sendToParent("buy", {
+    screen: currentScreen(),
+    planId: plan.id,
+    productId: plan.productId,
+    price: plan.price,
+    period: plan.period
   });
 }
 
-function renderPricing(){
-  $("plans").replaceChildren();
-  PLANS.forEach((plan,i)=>{
-    const card = document.createElement("article");
-    card.className = "card plan" + (i===1 ? " featured" : "");
-    card.innerHTML = `
-      <span class="tag">${i===1 ? "Featured plan" : plan.name}</span>
-      <h2>${duration(plan)}</h2>
-      <div class="price">$${plan.price} <small>/ plan</small></div>
-      <ul class="benefits">
-        <li>Ad-free editor</li>
-        <li>${duration(plan)} access</li>
-        <li>Verified activation</li>
-      </ul>
-      <button class="primary">Upgrade</button>`;
-    card.querySelector("button").onclick=()=>reviewPlan(i);
-    $("plans").append(card);
-  });
+function restorePurchase(event) {
+  event.preventDefault();
+  sendToParent("restore", { screen: currentScreen() });
 }
 
-function showPage(){
-  page = location.hash.toLowerCase()==="#pricing" ? "pricing" : "remove";
-  $("removePage").hidden = page!=="remove";
-  $("pricingPage").hidden = page!=="pricing";
-  $("review").hidden = true;
-  renderDurations();
-  renderPricing();
+function openLink(event, type) {
+  event.preventDefault();
+  sendToParent("openLink", { type: type, screen: currentScreen() });
 }
 
-function reviewPlan(i){
-  const plan=PLANS[i];
-  $("removePage").hidden=true;
-  $("pricingPage").hidden=true;
-  $("review").hidden=false;
-  $("reviewTitle").textContent=plan.name+" Plan";
-  $("reviewPrice").textContent=duration(plan)+" — $"+plan.price+" USD";
+function currentScreen() {
+  return location.hash.replace("#", "") === "pricing" ? "pricing" : "remove";
 }
 
-$("removeAction").onclick=()=>reviewPlan(selected);
-$("back").onclick=showPage;
-$("close").onclick=()=>{
-  if(window.parent!==window){
-    window.parent.postMessage({type:"WAS_PREMIUM_CLOSE"},"*");
-  }else if(window.opener){
-    window.close();
-  }else{
-    history.back();
-  }
-};
-window.addEventListener("hashchange",showPage);
-showPage();
+function goTo(screen) {
+  location.hash = screen;
+}
+
+function showScreen() {
+  const screen = currentScreen();
+  document.getElementById("screen-remove").classList.toggle("active", screen === "remove");
+  document.getElementById("screen-pricing").classList.toggle("active", screen === "pricing");
+  document.title = screen === "pricing" ? "Pricing & Upgrade" : "Remove Ads";
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", showScreen);
+renderPlans();
+showScreen();
 </script>
 </body>
 </html>
