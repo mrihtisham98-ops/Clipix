@@ -1,71 +1,45 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web App Studio Premium</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#0b1020;
-  color:#fff;
-  font-family:Arial,sans-serif;
-}
-main{max-width:1050px;margin:auto;padding:20px}
-header{
-  display:flex;align-items:center;
-  justify-content:space-between;gap:12px;
-}
-.brand{font-size:19px;font-weight:bold;color:#c6b5ff}
-button{cursor:pointer;font-size:15px}
-.close{
-  width:42px;height:42px;border-radius:50%;
-  background:#242c42;color:white;
-  border:1px solid #46506a;font-size:26px;
-}
-.hero{text-align:center;padding:28px 0}
-.badge{
-  display:inline-block;padding:8px 18px;
-  border-radius:30px;background:#302458;
-  color:#dfd1ff;font-size:12px;letter-spacing:2px;
-}
-h1{font-size:clamp(30px,7vw,48px);margin:16px 0}
-p{color:#b7c2db;line-height:1.6}
-.plans{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));
-  gap:16px;
-}
-.card{
-  display:flex;flex-direction:column;
-  padding:22px;border-radius:22px;
-  border:1px solid #394461;
-  background:linear-gradient(145deg,#222d48,#151c30);
-}
-.featured{
-  border:2px solid #a48aff;
-  background:linear-gradient(145deg,#35295d,#19223a);
-}
-.tag{
-  align-self:flex-start;background:#493780;
-  color:#e5dcff;padding:6px 12px;
-  border-radius:20px;font-size:12px;
-}
-.price{font-size:42px;font-weight:bold;margin:8px 0}
-.price small{font-size:14px;color:#b7c2db}
-.features{padding-left:20px;color:#d4dcf0;line-height:1.9}
-.select{
-  margin-top:auto;padding:14px;border:0;
-  border-radius:12px;color:white;font-weight:bold;
-  background:linear-gradient(110deg,#8056ed,#4779eb);
-}
-.panel{
-  padding:24px;border-radius:18px;
-  background:#202940;border:1px solid #394461;
-}
-.note{text-align:center;font-size:13px;margin-top:25px}
+:root{color-scheme:dark;--bg:#0a1020;--muted:#aebbd4;--accent:#a78bfa}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;color:#d4c5ff;font-size:18px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.close{width:42px;height:42px;border:1px solid #46506a;border-radius:50%;background:#202940;font-size:25px}
+.hero{text-align:center;padding:26px 0 20px}
+.eyebrow{display:inline-block;color:#c9b8ff;font-size:12px;font-weight:700;letter-spacing:2px}
+h1{font-size:clamp(30px,7vw,48px);margin:12px 0}
+p{color:var(--muted);line-height:1.6}
+.card{border:1px solid #3c4965;border-radius:22px;padding:22px;background:#172138}
+.remove-card{max-width:540px;margin:auto;background:linear-gradient(145deg,#30235c,#151d32 70%);border:1px solid #9c83f5}
+.shield{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#49357d;color:#e4d9ff}
+h2{margin:16px 0 8px}
+.benefits{padding:0;list-style:none;line-height:1.7;color:#dce3f5}
+.benefits li{margin:8px 0}
+.benefits li::before{content:"✓";color:#b7a0ff;font-weight:bold;margin-right:10px}
+.durations{display:grid;gap:10px;margin:16px 0}
+.duration{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#151d32;border:1px solid #495575;border-radius:14px;padding:14px}
+.duration.selected{border:2px solid #b49aff;background:#302650;padding:13px}
+.primary{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(110deg,#8056ed,#476fea);font-weight:bold;color:white}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.plan{display:flex;flex-direction:column;gap:10px}
+.plan .primary{margin-top:auto}
+.featured{border:2px solid #a78bfa;background:linear-gradient(145deg,#34255d,#18233c)}
+.tag{align-self:flex-start;border-radius:20px;background:#42336d;padding:6px 12px;font-size:12px;color:#e7dfff}
+.price{font-size:42px;font-weight:bold}
+.price small{font-size:14px;color:var(--muted)}
+.note{text-align:center;font-size:13px;margin:20px 0}
+#review{max-width:540px;margin:16px auto}
+.back{background:transparent;border:1px solid #59647e;border-radius:12px;padding:12px;width:100%}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -76,27 +50,53 @@ p{color:#b7c2db;line-height:1.6}
   <button class="close" id="close" aria-label="Close">×</button>
 </header>
 
-<section class="hero">
-  <span class="badge">PREMIUM</span>
-  <h1 id="heading"></h1>
-  <p id="description"></p>
+<section id="removePage" hidden>
+  <div class="hero">
+    <span class="eyebrow">AD-FREE EXPERIENCE</span>
+    <h1>Remove Ads</h1>
+    <p>Enjoy the editor without ads.</p>
+  </div>
+  <article class="card remove-card">
+    <div class="shield">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/>
+        <path d="m8 12 3 3 5-6"/>
+      </svg>
+    </div>
+    <h2>Ad-Free Access</h2>
+    <ul class="benefits">
+      <li>No ads in Web App Studio</li>
+      <li>Choose your access duration</li>
+      <li>Activation after payment verification</li>
+    </ul>
+    <strong>Select duration</strong>
+    <div id="durations" class="durations"></div>
+    <button class="primary" id="removeAction">Remove Ads</button>
+  </article>
 </section>
 
-<section id="plans" class="plans"></section>
+<section id="pricingPage" hidden>
+  <div class="hero">
+    <span class="eyebrow">PREMIUM PLANS</span>
+    <h1>Pricing &amp; Upgrade</h1>
+    <p>Compare plans and choose the right duration.</p>
+  </div>
+  <div id="plans" class="plans"></div>
+</section>
 
-<section id="review" class="panel" hidden>
-  <h2 id="selectedTitle"></h2>
-  <p id="selectedPrice"></p>
-  <p>Payment is not connected yet.
-  Premium activation requires verification.</p>
-  <button class="select" id="back">Back to plans</button>
+<section id="review" class="card" hidden>
+  <span class="eyebrow">SELECTED PLAN</span>
+  <h2 id="reviewTitle"></h2>
+  <p id="reviewPrice"></p>
+  <p>Payment is not connected yet. Premium access requires verification.</p>
+  <button class="back" id="back">Back to plans</button>
 </section>
 
 <p class="note">All prices are in USD.</p>
 </main>
 
 <script>
-// CHANGE PRICES HERE ON GITHUB
+// GitHub par price aur duration yahan se change karein.
 const PLANS = [
   {id:"1month",name:"Starter",months:1,price:3},
   {id:"2months",name:"Standard",months:2,price:6},
@@ -104,72 +104,80 @@ const PLANS = [
 ];
 
 const $ = id => document.getElementById(id);
+let selected = 0;
+let page = "remove";
 
-function renderPage(){
-  const pricing = location.hash === "#pricing";
+function duration(plan){
+  return plan.months + (plan.months === 1 ? " Month" : " Months");
+}
 
-  $("heading").textContent =
-    pricing ? "Pricing & Upgrade" : "Remove Ads";
-
-  $("description").textContent = pricing
-    ? "Choose a premium plan for Web App Studio."
-    : "Choose an ad-free plan for Web App Studio.";
-
-  $("review").hidden = true;
-  $("plans").hidden = false;
-  $("plans").replaceChildren();
-
-  PLANS.forEach((plan,index)=>{
-    const card = document.createElement("article");
-    card.className = "card" + (index===1?" featured":"");
-
-    const duration = plan.months +
-      (plan.months===1?" Month":" Months");
-
-    card.innerHTML = `
-      <span class="tag">${plan.name}</span>
-      <h2>${duration}</h2>
-      <div class="price">$${plan.price}
-        <small>/ plan</small>
-      </div>
-      <ul class="features">
-        <li>Ad-free editor</li>
-        <li>${duration} premium access</li>
-        <li>Activation after verification</li>
-      </ul>
-      <button class="select">
-        ${pricing?"Upgrade":"Select Plan"}
-      </button>
-    `;
-
-    card.querySelector("button").onclick=()=>{
-      $("plans").hidden=true;
-      $("review").hidden=false;
-      $("selectedTitle").textContent=plan.name+" Plan";
-      $("selectedPrice").textContent=
-        duration+" — $"+plan.price+" USD";
-    };
-
-    $("plans").appendChild(card);
+function renderDurations(){
+  $("durations").replaceChildren();
+  PLANS.forEach((plan,i)=>{
+    const b = document.createElement("button");
+    b.className = "duration" + (i===selected ? " selected" : "");
+    b.setAttribute("aria-pressed",String(i===selected));
+    const label = document.createElement("span");
+    label.textContent = duration(plan);
+    const price = document.createElement("strong");
+    price.textContent = "$" + plan.price;
+    b.append(label,price);
+    b.onclick=()=>{selected=i;renderDurations();};
+    $("durations").append(b);
   });
 }
 
-$("back").onclick=renderPage;
+function renderPricing(){
+  $("plans").replaceChildren();
+  PLANS.forEach((plan,i)=>{
+    const card = document.createElement("article");
+    card.className = "card plan" + (i===1 ? " featured" : "");
+    card.innerHTML = `
+      <span class="tag">${i===1 ? "Featured plan" : plan.name}</span>
+      <h2>${duration(plan)}</h2>
+      <div class="price">$${plan.price} <small>/ plan</small></div>
+      <ul class="benefits">
+        <li>Ad-free editor</li>
+        <li>${duration(plan)} access</li>
+        <li>Verified activation</li>
+      </ul>
+      <button class="primary">Upgrade</button>`;
+    card.querySelector("button").onclick=()=>reviewPlan(i);
+    $("plans").append(card);
+  });
+}
 
+function showPage(){
+  page = location.hash.toLowerCase()==="#pricing" ? "pricing" : "remove";
+  $("removePage").hidden = page!=="remove";
+  $("pricingPage").hidden = page!=="pricing";
+  $("review").hidden = true;
+  renderDurations();
+  renderPricing();
+}
+
+function reviewPlan(i){
+  const plan=PLANS[i];
+  $("removePage").hidden=true;
+  $("pricingPage").hidden=true;
+  $("review").hidden=false;
+  $("reviewTitle").textContent=plan.name+" Plan";
+  $("reviewPrice").textContent=duration(plan)+" — $"+plan.price+" USD";
+}
+
+$("removeAction").onclick=()=>reviewPlan(selected);
+$("back").onclick=showPage;
 $("close").onclick=()=>{
   if(window.parent!==window){
-    window.parent.postMessage(
-      {type:"WAS_PREMIUM_CLOSE"},"*"
-    );
+    window.parent.postMessage({type:"WAS_PREMIUM_CLOSE"},"*");
   }else if(window.opener){
     window.close();
   }else{
     history.back();
   }
 };
-
-window.addEventListener("hashchange",renderPage);
-renderPage();
+window.addEventListener("hashchange",showPage);
+showPage();
 </script>
 </body>
 </html>
